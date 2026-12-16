@@ -1,0 +1,102 @@
+/* Default "lins" deck theme: clean white canvas, left-aligned text, large equations.
+   Inspired by the Wind Turbine aerodynamics deck (pandoc + reveal.js + rick.css). */
+
+.reveal {
+  font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", Helvetica, Arial, sans-serif;
+  font-size: 26px;
+  color: #111;
+  background: #fff;
+}
+
+.reveal .slides section {
+  text-align: left;
+  padding: 16px 54px;
+  box-sizing: border-box;
+}
+
+.reveal .slides section.stack > section {
+  padding: 16px 54px;
+}
+
+.reveal h1, .reveal h2, .reveal h3 {
+  color: #111;
+  text-transform: none;
+  text-shadow: none;
+  margin: 0.2em 0 0.6em;
+  line-height: 1.2;
+}
+
+.reveal h1 { font-size: 2.3em; font-weight: 700; }
+.reveal h2 { font-size: 1.75em; font-weight: 600; }
+.reveal h3 { font-size: 1.4em; font-weight: 600; }
+
+.reveal p, .reveal li { line-height: 1.35; margin: 0.28em 0; }
+.reveal ul, .reveal ol { display: block; width: 100%; }
+.reveal li::before { color: #888; }
+
+.reveal strong { color: #c0392b; font-weight: 700; }
+.reveal em { color: #2c3e50; }
+
+.reveal a { color: #2471a3; text-decoration: none; }
+.reveal a:hover { text-decoration: underline; }
+
+.reveal .math, .reveal .MathJax {
+  font-size: 1.1em;
+}
+.reveal mjx-container[display="true"] {
+  margin: 0.5em 0 !important;
+}
+
+.reveal .fragment.highlight-blue { color: #2471a3; }
+.reveal .fragment.highlight-green { color: #27ae60; }
+.reveal .fragment.highlight-red { color: #c0392b; }
+
+.reveal .columns {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+}
+.reveal .column { flex: 1; min-width: 0; }
+
+.reveal .attribution, .reveal .small, .reveal small {
+  font-size: 0.5em;
+  color: #888;
+}
+
+.reveal img.unstyled { border: none; background: none; box-shadow: none; }
+.reveal section > img { max-height: 62vh; }
+/* Keep every image within the slide; inline width attributes are capped here. */
+.reveal section img { max-height: 62vh; object-fit: contain; }
+.reveal blockquote { font-size: 0.9em; }
+
+.reveal pre {
+  width: 100%;
+  font-size: 0.8em;
+  box-shadow: none;
+  border: 1px solid #ddd;
+  background: #f7f7f7;
+}
+.reveal code { font-family: Consolas, "Courier New", monospace; }
+
+.reveal blockquote {
+  width: 90%;
+  border-left: 4px solid #ccc;
+  background: #fafafa;
+  padding: 0.3em 1em;
+}
+
+.reveal .progress { color: #2471a3; height: 4px; }
+.reveal .controls { color: #2471a3; }
+
+/* Title / section divider slides */
+.reveal .slides section.title-slide,
+.reveal .slides section.level1 {
+  text-align: center;
+}
+.reveal .slides section.level1 h1 {
+  font-size: 2.4em;
+}
+
+@media print {
+  .reveal .slides section { page-break-after: always; }
+}
