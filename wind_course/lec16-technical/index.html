@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第16讲 绿氢、多能互补与能源岛（技术版）</title>
+  <link rel="stylesheet" href="../_assets/reveal/dist/reset.css">
+  <link rel="stylesheet" href="../_assets/reveal/dist/reveal.css">
+  <link rel="stylesheet" href="../_assets/reveal/dist/theme/white.css">
+  <link rel="stylesheet" href="../_assets/theme.css">
+  <script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true
+  },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea'] },
+  chtml: { fontURL: '_assets/mathjax/output/chtml/fonts/woff-v2' }
+};
+</script>
+<script defer src="../_assets/mathjax/tex-mml-chtml.js"></script>
+
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+      <section data-markdown
+               data-separator="^\s*---\s*$"
+               data-separator-vertical="^\s*--\s*$"
+               data-separator-notes="^Note:"
+               data-charset="utf-8">
+        <textarea data-template># 第 16 讲
+## 绿氢、多能互补与能源岛
+
+**技术版**：多余的风电去哪儿了
+
+新入职员工系列培训 · 风力发电基础
+
+<!-- .slide: data-background="#1a365d" -->
+
+---
+
+## 这一讲讲什么
+
+- 为什么要把风电变成**氢能**
+- 电解水制氢的原理与效率
+- 风光储氢氨醇一体化
+- 能源岛与多能互补案例
+
+---
+
+## 为什么想到氢
+
+- 风电波动、难储存，弃风是个问题
+- 把多余电力用来制氢，实现**长周期、大规模储能**
+- 氢是清洁燃料，可用于工业、交通、发电
+
+$$2H_2O \xrightarrow{\text{电}} 2H_2 + O_2$$
+
+> 氢能是连接电力与工业/交通的桥梁。
+
+---
+
+## 绿氢是什么
+
+- **绿氢**：用可再生能源电力电解水制得的氢
+- 区别于"灰氢"（化石能源制氢）、"蓝氢"（配碳捕集）
+- 全生命周期近乎零碳
+
+---
+
+## 电解水制氢技术
+
+<img src="images/hydrogen.jpg" width="460" style="max-height:330px">
+
+- **碱性电解（ALK）**：成熟、成本低
+- **质子交换膜（PEM）**：响应快、适合波动电源
+- **固体氧化物（SOEC）**：效率高、尚在发展
+
+> 风电的波动性，让快速响应的 PEM 电解槽备受关注。
+
+---
+
+## 能量效率
+
+- 电 → 氢 → 电，全程效率约 **30%~40%**
+- 单次电解效率约 60%~75%
+- 虽然效率不高，但实现长时储能和难减排领域的脱碳
+
+> 不是所有场景都适合制氢，要看价值和必要性。
+
+---
+
+## 氢的储运
+
+- 高压气态储氢、液态储氢、固态储氢
+- 管道输送、槽车运输
+- 储运是氢能成本的难点之一
+
+---
+
+## 风光储氢氨醇一体化
+
+- 氢可进一步合成**氨**（化肥原料）、**甲醇**（化工原料/燃料）
+- 形成"风光 → 电 → 氢 → 氨/醇"产业链
+- 解决氢的储运难题，提升经济性
+
+> 吉林等地已有绿氢制氨制醇项目落地。
+
+---
+
+## 中国的实践
+
+- **吉林**：绿氢氨醇一体化项目
+- **福建**：漂浮式风电制氢示范
+- **江西**："零碳岛"风光储氢 + 农渔旅融合
+
+---
+
+## 能源岛概念
+
+- 在偏远海岛，用风光储氢构建**独立能源系统**
+- 不依赖外部能源，实现自给自足
+- 结合海水淡化、养殖、旅游
+
+> 是"多能互补 + 零碳"的综合示范。
+
+---
+
+## 本讲小结
+
+1. 制氢是消纳多余风电、长时储能的重要方式
+2. **绿氢**用可再生能源制取，近乎零碳
+3. 电解技术：碱性、PEM、固体氧化物
+4. 可进一步合成氨、甲醇，解决储运难题
+5. 能源岛是风光储氢的综合应用
+
+**下一讲**：风机建模与仿真。
+
+---
+
+## 参考资料
+
+1. Ackermann T. (ed.) *Wind Power in Power Systems*, Wiley, 2005. Ch23.
+2. IRENA. *Green Hydrogen: A Guide to Policy Making*.
+3. 吉林 / 福建 / 江西绿氢与零碳示范项目公开资料.
+4. 近年绿电制氢与多能互补相关论文.
+
+Note: 配图来自网络公开资料。本讲不含自绘示意图。
+</textarea>
+      </section>
+    </div>
+  </div>
+  <script src="../_assets/reveal/dist/reveal.js"></script>
+  <script src="../_assets/reveal/plugin/markdown/marked.js"></script>
+  <script src="../_assets/reveal/plugin/markdown/markdown.js"></script>
+  <script src="../_assets/reveal/plugin/notes/notes.js"></script>
+  <script src="../_assets/reveal/plugin/zoom/zoom.js"></script>
+  <script>
+    Reveal.initialize({
+      width: 1280,
+      height: 720,
+      margin: 0.04,
+      transition: 'none',
+      controls: true,
+      progress: true,
+      center: false,
+      slideNumber: true,
+      hash: true,
+      plugins: [RevealMarkdown, RevealNotes, RevealZoom],
+  math: { mathjax: null }
+    });
+  </script>
+</body>
+</html>

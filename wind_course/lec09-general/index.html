@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第09讲 风电对电力系统的影响（科普版）</title>
+  <link rel="stylesheet" href="../_assets/reveal/dist/reset.css">
+  <link rel="stylesheet" href="../_assets/reveal/dist/reveal.css">
+  <link rel="stylesheet" href="../_assets/reveal/dist/theme/white.css">
+  <link rel="stylesheet" href="../_assets/theme.css">
+  
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+      <section data-markdown
+               data-separator="^\s*---\s*$"
+               data-separator-vertical="^\s*--\s*$"
+               data-separator-notes="^Note:"
+               data-charset="utf-8">
+        <textarea data-template># 第 09 讲
+## 风电多了，电网为什么"变轻了"
+
+**科普版**：谁来稳住电网的频率
+
+新入职员工系列培训 · 风力发电基础
+
+<!-- .slide: data-background="#1a365d" -->
+
+---
+
+## 电网有个"心跳"：频率
+
+- 我国电网频率是 **50 Hz**，必须非常稳定
+- 用电多了、发电少了，频率就掉；反之就升
+- 频率不稳，电器会出问题，甚至停电
+
+---
+
+## 过去靠"大轮子"稳住它
+
+- 传统火电厂有巨大的旋转发电机
+- 这些大轮子像"飞轮"，能缓冲频率变化
+- 这就是电网的**惯量**——天然的减震器
+
+> 类比：骑自行车带个人，起步刹车都更稳，因为"惯性大"。
+
+---
+
+## 风电的问题：轮子"隔"开了
+
+- 风机也转，但通过变流器并网，跟电网"不直接连"
+- 风电越多，电网的"大轮子"相对越少
+- 电网变得"轻飘飘"，频率更容易晃
+
+---
+
+## 解决办法：让风机"假装"有惯量
+
+- 风机能检测频率变化，立刻多发电或少发电
+- 效果就像有大轮子撑着——这叫**虚拟惯量**
+- 还能像调速器一样帮着调频
+
+> 类比：虽然没带人，但风机"主动"帮你稳住车。
+
+---
+
+## 风机还能稳住电压
+
+- 电网电压低了，风机送出"无功"帮着抬
+- 电压高了，就吸收一点压下来
+- 这是并网的基本要求
+
+---
+
+## 强电网 vs 弱电网
+
+- 大电网"底子厚"，风机好接入
+- 偏远弱电网"底子薄"，风电多了容易出问题
+- 新一代"构网型"风机，专门对付弱电网
+
+---
+
+## 本讲小结
+
+1. 电网频率像心跳，必须稳定
+2. 传统大发电机像"飞轮"，提供惯量稳频
+3. 风电经变流器并网，让电网"变轻"
+4. 风机能用虚拟惯量、调频帮电网稳住
+5. 弱电网是难点，构网型是方向
+
+**下一讲**：风电到底便不便宜？怎么给它"算账"。
+
+---
+
+# 谢谢
+
+- 按 `→` / `空格` 翻页
+- 按 `S` 打开演讲者视图
+- 疑问随时提
+
+Note: 科普版全部使用类比与真实配图，无数学公式；配图来自网络公开资料，不含自绘图。
+</textarea>
+      </section>
+    </div>
+  </div>
+  <script src="../_assets/reveal/dist/reveal.js"></script>
+  <script src="../_assets/reveal/plugin/markdown/marked.js"></script>
+  <script src="../_assets/reveal/plugin/markdown/markdown.js"></script>
+  <script src="../_assets/reveal/plugin/notes/notes.js"></script>
+  <script src="../_assets/reveal/plugin/zoom/zoom.js"></script>
+  <script>
+    Reveal.initialize({
+      width: 1280,
+      height: 720,
+      margin: 0.04,
+      transition: 'none',
+      controls: true,
+      progress: true,
+      center: false,
+      slideNumber: true,
+      hash: true,
+      plugins: [RevealMarkdown, RevealNotes, RevealZoom]
+    });
+  </script>
+</body>
+</html>

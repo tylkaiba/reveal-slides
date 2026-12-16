@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第05讲 发电机与变流器（科普版）</title>
+  <link rel="stylesheet" href="../_assets/reveal/dist/reset.css">
+  <link rel="stylesheet" href="../_assets/reveal/dist/reveal.css">
+  <link rel="stylesheet" href="../_assets/reveal/dist/theme/white.css">
+  <link rel="stylesheet" href="../_assets/theme.css">
+  
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+      <section data-markdown
+               data-separator="^\s*---\s*$"
+               data-separator-vertical="^\s*--\s*$"
+               data-separator-notes="^Note:"
+               data-charset="utf-8">
+        <textarea data-template># 第 05 讲
+## 发电机和变流器，到底怎么干活？
+
+**科普版**：看懂电是怎么"造出来、整理好"的
+
+新入职员工系列培训 · 风力发电基础
+
+<!-- .slide: data-background="#1a365d" -->
+
+---
+
+## 一台风机里有两份关键工作
+
+- 风叶转起来后，要把**转动变成电**——这是发电机的事
+- 发出的电要"整理"好才能送进电网——这是变流器的事
+
+<img src="images/nacelle-cutaway-zh.png" width="420" style="max-height:330px">
+
+---
+
+## 发电机：转动怎么变成电
+
+- 秘密是"磁铁和线圈"：它们发生相对运动，就会产生电流
+- 转得越有力、越快，发的电越多
+
+> 类比：拿磁铁在铜线圈旁来回晃动，就能点亮小灯泡。
+
+---
+
+## 一个麻烦：风和电网"性格不合"
+
+- 风时大时小，风机转速忽快忽慢
+- 电网却要求电的频率**稳稳的 50 Hz**
+- 直接把发出来的电送进去，电网"受不了"
+
+---
+
+## 变流器：电网的"翻译官"
+
+<img src="images/converter-cabinet.png" width="430" style="max-height:330px">
+
+- 发电机发的电"形状不定"，电网不能直接收
+- 变流器先把电变成直流，再变回**稳定的交流**
+- 调到电网要的电压和频率，才能上网
+
+> 类比：像翻译官，把一种"语言"翻译成电网听得懂的"语言"。
+
+---
+
+## 发电机也有好几种
+
+<div class="columns">
+<div class="column">
+
+- **双馈**：带齿轮箱，只让一小部分电"过翻译官"
+- **永磁直驱**：不要齿轮箱，风叶直接带着发电机转
+
+</div>
+<div class="column">
+<img src="images/pm-generator.jpg" width="360" style="max-height:280px">
+</div>
+</div>
+
+---
+
+## 现代大风机爱用哪种？
+
+- 新建的大风机，尤其是海上的，多用**永磁直驱**
+- 好处：少了一个容易坏的部件（齿轮箱），效率还高
+- 配上"全功率变流器"，发出来的电全部经过整理
+
+---
+
+## 一个很新的词：构网型
+
+- 过去的风机：电网啥样，我就跟着啥样（**跟网**）
+- 现在的风机：能主动帮电网**稳住频率和电压**（**构网**）
+
+<span class="fragment highlight-blue">从"跟着电网走"到"帮电网撑腰"</span>
+
+> 这是最近几年才成熟的技术，第 15 讲会专门讲。
+
+---
+
+## 本讲小结
+
+1. 发电机把转动变成电，靠的是磁铁和线圈
+2. 风速忽快忽慢，电的频率不稳，电网不能直接收
+3. 变流器是"翻译官"，把电整理成电网能接受的样子
+4. 现代大风机多用永磁直驱 + 全功率变流器
+5. 前沿方向是"构网型"——主动帮电网
+
+**下一讲**：风机怎么自己控制自己——变桨和变速。
+
+---
+
+# 谢谢
+
+- 按 `→` / `空格` 翻页
+- 按 `S` 打开演讲者视图
+- 疑问随时提
+
+Note: 科普版全部使用类比与真实配图，无数学公式；配图来自网络公开资料，不含自绘图。
+</textarea>
+      </section>
+    </div>
+  </div>
+  <script src="../_assets/reveal/dist/reveal.js"></script>
+  <script src="../_assets/reveal/plugin/markdown/marked.js"></script>
+  <script src="../_assets/reveal/plugin/markdown/markdown.js"></script>
+  <script src="../_assets/reveal/plugin/notes/notes.js"></script>
+  <script src="../_assets/reveal/plugin/zoom/zoom.js"></script>
+  <script>
+    Reveal.initialize({
+      width: 1280,
+      height: 720,
+      margin: 0.04,
+      transition: 'none',
+      controls: true,
+      progress: true,
+      center: false,
+      slideNumber: true,
+      hash: true,
+      plugins: [RevealMarkdown, RevealNotes, RevealZoom]
+    });
+  </script>
+</body>
+</html>

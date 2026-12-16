@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第10讲 风电的价值与经济性（技术版）</title>
+  <link rel="stylesheet" href="../_assets/reveal/dist/reset.css">
+  <link rel="stylesheet" href="../_assets/reveal/dist/reveal.css">
+  <link rel="stylesheet" href="../_assets/reveal/dist/theme/white.css">
+  <link rel="stylesheet" href="../_assets/theme.css">
+  <script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true
+  },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea'] },
+  chtml: { fontURL: '_assets/mathjax/output/chtml/fonts/woff-v2' }
+};
+</script>
+<script defer src="../_assets/mathjax/tex-mml-chtml.js"></script>
+
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+      <section data-markdown
+               data-separator="^\s*---\s*$"
+               data-separator-vertical="^\s*--\s*$"
+               data-separator-notes="^Note:"
+               data-charset="utf-8">
+        <textarea data-template># 第 10 讲
+## 风电的价值与经济性
+
+**技术版**：如何给风电"算账"
+
+新入职员工系列培训 · 风力发电基础
+
+<!-- .slide: data-background="#1a365d" -->
+
+---
+
+## 这一讲讲什么
+
+- 衡量风电成本的指标：**LCOE**
+- 风电的**多重价值**：电量价值、容量价值、系统价值
+- 平价上网、电力市场与绿证
+
+---
+
+## 度电成本 LCOE
+
+LCOE（Levelized Cost of Energy）：全生命周期每度电的平均成本。
+
+$$LCOE = \frac{\sum_t (I_t + O_t + F_t)/(1+r)^t}{\sum_t E_t/(1+r)^t}$$
+
+$I$ 投资、$O$ 运维、$F$ 燃料、$E$ 发电量、$r$ 折现率。
+
+- 风电无燃料成本，成本主要在前期投资和运维
+- 是横向比较不同电源的重要指标
+
+---
+
+## LCOE 的下降
+
+- 过去二十年，风电 LCOE 大幅下降
+- 陆上风电在很多地区已低于煤电、气电
+- 驱动因素：机组大型化、规模效应、供应链成熟
+
+> 原书（2005）讨论风电如何"降本追赶"；今天已进入平价甚至低价上网阶段。
+
+---
+
+## 但 LCOE 不是全部
+
+- LCOE 只看"发电成本"，不看"什么时候发"
+- 风电波动性带来**系统成本**（备用、调峰、输电）
+- 评价风电要看**系统价值**，不只是 LCOE
+
+> 便宜的电如果总在不需要的时候发，价值会打折。
+
+---
+
+## 风电的多重价值
+
+<div class="columns">
+<div class="column">
+
+**电量价值**
+
+- 发出的电本身的价值
+- 替代火电，减少燃料消耗
+
+</div>
+<div class="column">
+
+**容量价值**
+
+- 可用容量的贡献
+- 用**容量可信度**衡量
+
+</div>
+</div>
+
+---
+
+## 容量可信度
+
+- 风电不能保证随时满发，但对系统可靠性仍有贡献
+- **容量可信度**：风电可视为多少"可靠容量"
+- 通常低于装机容量（如 20%~40%）
+
+$$ELCC \text{（等效可靠容量）}$$
+
+> 这是电力规划中评估风电"顶不顶用"的指标。
+
+---
+
+## 系统价值与电网投资
+
+- 风电常在远离负荷的地区，需要**输电投资**
+- 同时也可能延缓其他电源/电网投资
+- 合理布局能提升风电的系统价值
+
+---
+
+## 市场机制：从固定电价到现货市场
+
+- 早期：固定上网电价，保障收益
+- 现在：越来越多进入**电力现货市场**，价格随供需波动
+- 风电要参与竞价、预测出力、管理偏差
+
+> 原书的 Nord Pool 案例已过时；中国现货市场与绿证交易是当下的重点。
+
+---
+
+## 绿证与绿色价值
+
+- **绿证**：可再生能源发电的环境权益凭证
+- 风电的"零碳"属性可以单独变现
+- 碳市场、绿证交易为风电增加收益
+
+---
+
+## AI 与交易优化
+
+- 用 AI 做功率预测和交易决策，减少偏差罚款
+- 有案例显示限电下降 >10%、日增收显著
+- 储能配合，可在高价时段放电
+
+---
+
+## 本讲小结
+
+1. **LCOE** 衡量度电成本，二十年大幅下降
+2. LCOE 不是全部，还要看**系统价值**和"何时发电"
+3. **容量可信度**衡量风电对可靠性的贡献
+4. 从固定电价走向**现货市场 + 绿证交易**
+5. AI 与储能帮助风电提升收益
+
+**下一讲**：风电预测——如何提前知道明天发多少电。
+
+---
+
+## 参考资料
+
+1. IRENA. *Renewable Power Generation Costs in 2024*.
+2. Ackermann T. (ed.) *Wind Power in Power Systems*, Wiley, 2005. Ch9, Ch18.
+3. 中国电力企业联合会. 电力市场与绿证交易相关报告.
+4. 国家发改委. 电力现货市场建设相关文件.
+
+Note: 配图来自网络公开资料。本讲不含自绘示意图。
+</textarea>
+      </section>
+    </div>
+  </div>
+  <script src="../_assets/reveal/dist/reveal.js"></script>
+  <script src="../_assets/reveal/plugin/markdown/marked.js"></script>
+  <script src="../_assets/reveal/plugin/markdown/markdown.js"></script>
+  <script src="../_assets/reveal/plugin/notes/notes.js"></script>
+  <script src="../_assets/reveal/plugin/zoom/zoom.js"></script>
+  <script>
+    Reveal.initialize({
+      width: 1280,
+      height: 720,
+      margin: 0.04,
+      transition: 'none',
+      controls: true,
+      progress: true,
+      center: false,
+      slideNumber: true,
+      hash: true,
+      plugins: [RevealMarkdown, RevealNotes, RevealZoom],
+  math: { mathjax: null }
+    });
+  </script>
+</body>
+</html>

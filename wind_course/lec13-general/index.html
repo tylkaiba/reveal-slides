@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第13讲 弱电网、孤立系统与储能平抑（科普版）</title>
+  <link rel="stylesheet" href="../_assets/reveal/dist/reset.css">
+  <link rel="stylesheet" href="../_assets/reveal/dist/reveal.css">
+  <link rel="stylesheet" href="../_assets/reveal/dist/theme/white.css">
+  <link rel="stylesheet" href="../_assets/theme.css">
+  
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+      <section data-markdown
+               data-separator="^\s*---\s*$"
+               data-separator-vertical="^\s*--\s*$"
+               data-separator-notes="^Note:"
+               data-charset="utf-8">
+        <textarea data-template># 第 13 讲
+## 偏远地方怎么用电？储能是"充电宝"
+
+**科普版**：看懂弱电网与储能
+
+新入职员工系列培训 · 风力发电基础
+
+<!-- .slide: data-background="#1a365d" -->
+
+---
+
+## 有的地方电网很"薄"
+
+- 偏远地区、海岛、矿区，电网底子薄
+- 风电一接进去，电压就容易晃
+- 这样的电网叫"弱电网"
+
+---
+
+## 为什么风电在这里"水土不服"
+
+- 风机要跟着电网"节奏"走
+- 弱电网节奏本身不稳，风机就容易"跟不上"
+- 风电出力忽大忽小，让情况更糟
+
+---
+
+## 孤岛上的供电难题
+
+- 海岛、偏远地区没大电网，只能自己发电
+- 过去靠柴油机烧油发电——贵、脏
+- 现在用"风电 + 光伏 + 储能"
+
+---
+
+## 储能：电网的"充电宝"
+
+<img src="images/bess-container.jpg" width="460" style="max-height:330px">
+
+- 风大电多时，把电**存起来**
+- 风小电少时，把电**放出来**
+- 就像给电网配了个超大充电宝
+
+---
+
+## 储能的两个本事
+
+- 抹平风电的忽大忽小，让供电更平稳
+- 还能帮着稳住频率和电压
+
+> 类比：像水库，涝时蓄水、旱时放水。
+
+---
+
+## 更厉害的：没电网也能撑起来
+
+- 新一代"构网型"设备，能自己建立电压和频率
+- 风电 + 储能 + 构网型，就算完全脱离大电网也能运行
+- 甚至能在停电后帮着"重新点亮"电网（黑启动）
+
+---
+
+## 本讲小结
+
+1. 偏远电网"底子薄"，风电接入容易出问题
+2. 孤岛过去靠柴油机，现在靠风光储
+3. 储能像充电宝，存电放电平滑波动
+4. 构网型让风光储能独立运行、黑启动
+5. 这是偏远地区供电的新方向
+
+**下一讲**：海上风电与深远海送出。
+
+---
+
+# 谢谢
+
+- 按 `→` / `空格` 翻页
+- 按 `S` 打开演讲者视图
+- 疑问随时提
+
+Note: 科普版全部使用类比与真实配图，无数学公式；配图来自网络公开资料，不含自绘图。
+</textarea>
+      </section>
+    </div>
+  </div>
+  <script src="../_assets/reveal/dist/reveal.js"></script>
+  <script src="../_assets/reveal/plugin/markdown/marked.js"></script>
+  <script src="../_assets/reveal/plugin/markdown/markdown.js"></script>
+  <script src="../_assets/reveal/plugin/notes/notes.js"></script>
+  <script src="../_assets/reveal/plugin/zoom/zoom.js"></script>
+  <script>
+    Reveal.initialize({
+      width: 1280,
+      height: 720,
+      margin: 0.04,
+      transition: 'none',
+      controls: true,
+      progress: true,
+      center: false,
+      slideNumber: true,
+      hash: true,
+      plugins: [RevealMarkdown, RevealNotes, RevealZoom]
+    });
+  </script>
+</body>
+</html>

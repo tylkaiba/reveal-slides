@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第06讲 风机控制：变桨、变速与载荷（技术版）</title>
+  <link rel="stylesheet" href="../_assets/reveal/dist/reset.css">
+  <link rel="stylesheet" href="../_assets/reveal/dist/reveal.css">
+  <link rel="stylesheet" href="../_assets/reveal/dist/theme/white.css">
+  <link rel="stylesheet" href="../_assets/theme.css">
+  <script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true
+  },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea'] },
+  chtml: { fontURL: '_assets/mathjax/output/chtml/fonts/woff-v2' }
+};
+</script>
+<script defer src="../_assets/mathjax/tex-mml-chtml.js"></script>
+
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+      <section data-markdown
+               data-separator="^\s*---\s*$"
+               data-separator-vertical="^\s*--\s*$"
+               data-separator-notes="^Note:"
+               data-charset="utf-8">
+        <textarea data-template># 第 06 讲
+## 风机控制：变桨、变速与载荷
+
+**技术版**：让风机"聪明"地工作
+
+新入职员工系列培训 · 风力发电基础
+
+<!-- .slide: data-background="#1a365d" -->
+
+---
+
+## 这一讲讲什么
+
+- 风机要**控制什么**：转速、功率、载荷
+- 两种核心手段：**变速**与**变桨**
+- 不同风速区间的控制策略
+- 现代控制：独立变桨、载荷抑制、智能优化
+
+---
+
+## 风机控制系统的目标
+
+1. **多发电**：额定风速以下尽量捕获风能
+2. **保安全**：额定风速以上限制功率、保护部件
+3. **降载荷**：减小叶片、传动链的疲劳损伤
+4. **电网友好**：满足并网要求（穿越、支撑）
+
+> 这些目标有时互相矛盾，控制就是在它们之间取平衡。
+
+---
+
+## 变速运行：追踪最优叶尖速比
+
+回顾第 3 讲：存在最优叶尖速比 $\lambda_{opt}$，此时 $C_p$ 最大。
+
+$$P_{\max} = \frac{1}{2}\rho A v^3 C_{p,\max}$$
+
+- 改变发电机转速 $\omega$，让 $\omega R / v$ 保持在 $\lambda_{opt}$
+- 这就是**最大功率点跟踪（MPPT）**
+
+> 类比：骑车时自动换挡，始终保持最省力的踏频。
+
+---
+
+## 变桨控制：调节"咬风"角度
+
+<img src="images/pitch-system.jpg" width="440" style="max-height:330px">
+
+- **桨距角**：叶片绕自身轴转过的角度
+- 改变桨距角，就改变叶片的升力，从而调节功率
+- 大风时"顺桨"，让叶片少抓风，保护整机
+
+> 类比：像调节风扇叶片的角度，控制风量大小。
+
+---
+
+## 变桨 vs 变速：各管一段
+
+<div class="columns">
+<div class="column">
+
+**额定风速以下**
+
+- 桨距角保持在最优位置
+- 靠**变速**追踪最大功率
+- 目标是"多发电"
+
+</div>
+<div class="column">
+
+**额定风速以上**
+
+- 转速已达上限
+- 靠**变桨**限制功率
+- 目标是"保安全"
+
+</div>
+</div>
+
+---
+
+## 变桨执行机构
+
+<img src="images/pitch-motor.jpg" width="440" style="max-height:320px">
+
+- 每支叶片有**独立的变桨驱动**（电机或液压）
+- 通过变桨轴承转动叶片根部
+- 安全关键：紧急情况下必须能快速顺桨
+
+> 变桨系统是风机安全链的重要一环。
+
+---
+
+## 载荷从哪里来
+
+- 风本身是湍流、不均匀的 → 叶片受力不断变化
+- 叶片旋转一周，不同位置风速不同（风剪切、塔影效应）
+- 这些周期性载荷造成**疲劳**
+
+$$N_f \propto (\Delta\sigma)^{-m}$$
+
+$m$ 是材料疲劳指数，载荷波动越大，寿命越短。
+
+---
+
+## 独立变桨控制（IPC）
+
+- 传统变桨：三支叶片用同一个角度
+- **独立变桨**：每支叶片根据瞬时载荷单独调整
+- 能显著减小叶片根部的疲劳载荷
+
+> 大型叶片（上百米）上，独立变桨的价值越来越突出。
+
+---
+
+## 现代智能控制
+
+- 基于模型 / 数据优化控制策略
+- 强化学习等方法用于变桨与偏航优化
+- **场级协同控制**：风机之间协调，优化全场发电与尾流
+
+> 这些是新近研究方向，原书（2005）尚未涉及。
+
+---
+
+## 本讲小结
+
+1. 控制目标：多发电、保安全、降载荷、电网友好
+2. 额定风速以下靠**变速**（MPPT）追最大功率
+3. 额定风速以上靠**变桨**限功率、保护整机
+4. 湍流与风剪切带来疲劳，**独立变桨**可减载
+5. 前沿是场级协同与智能优化控制
+
+**下一讲**：电能质量与并网标准——风机发电如何"合规"入网。
+
+---
+
+## 参考资料
+
+1. Ackermann T. (ed.) *Wind Power in Power Systems*, Wiley, 2005. Ch4.2, Ch24-25.
+2. 姚兴佳 等.《风力发电机组原理与应用》第4版 — 控制系统.
+3. Manwell J.F. *Wind Energy Explained* — Control of wind turbines.
+4. 近年独立变桨与场级协同控制相关 IEEE 论文.
+
+Note: 配图来自网络公开资料。本讲不含自绘示意图。
+</textarea>
+      </section>
+    </div>
+  </div>
+  <script src="../_assets/reveal/dist/reveal.js"></script>
+  <script src="../_assets/reveal/plugin/markdown/marked.js"></script>
+  <script src="../_assets/reveal/plugin/markdown/markdown.js"></script>
+  <script src="../_assets/reveal/plugin/notes/notes.js"></script>
+  <script src="../_assets/reveal/plugin/zoom/zoom.js"></script>
+  <script>
+    Reveal.initialize({
+      width: 1280,
+      height: 720,
+      margin: 0.04,
+      transition: 'none',
+      controls: true,
+      progress: true,
+      center: false,
+      slideNumber: true,
+      hash: true,
+      plugins: [RevealMarkdown, RevealNotes, RevealZoom],
+  math: { mathjax: null }
+    });
+  </script>
+</body>
+</html>

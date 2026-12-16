@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第13讲 弱电网、孤立系统与储能平抑（技术版）</title>
+  <link rel="stylesheet" href="../_assets/reveal/dist/reset.css">
+  <link rel="stylesheet" href="../_assets/reveal/dist/reveal.css">
+  <link rel="stylesheet" href="../_assets/reveal/dist/theme/white.css">
+  <link rel="stylesheet" href="../_assets/theme.css">
+  <script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true
+  },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea'] },
+  chtml: { fontURL: '_assets/mathjax/output/chtml/fonts/woff-v2' }
+};
+</script>
+<script defer src="../_assets/mathjax/tex-mml-chtml.js"></script>
+
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+      <section data-markdown
+               data-separator="^\s*---\s*$"
+               data-separator-vertical="^\s*--\s*$"
+               data-separator-notes="^Note:"
+               data-charset="utf-8">
+        <textarea data-template># 第 13 讲
+## 弱电网、孤立系统与储能平抑
+
+**技术版**：让风电在"薄弱"的地方也能用
+
+新入职员工系列培训 · 风力发电基础
+
+<!-- .slide: data-background="#1a365d" -->
+
+---
+
+## 这一讲讲什么
+
+- 什么是**弱电网**，为什么风电接入困难
+- **孤立系统**与风柴混合供电
+- 储能如何**平抑波动**、支撑孤网
+
+---
+
+## 什么是弱电网
+
+- 用**短路比 SCR** 衡量：并网点短路容量 ÷ 风电装机
+- SCR 小 = 电网"薄"、电压易波动
+- 偏远地区、海岛、矿区常是弱电网
+
+$$SCR = \frac{S_{sc}}{P_{wind}}$$
+
+> SCR < 2 一般视为弱电网，< 1.5 为极弱电网。
+
+---
+
+## 弱电网为什么难接风电
+
+- 跟网型变流器靠锁相环跟踪电网电压
+- 弱电网电压不稳，锁相环容易失稳
+- 风电出力波动进一步放大电压问题
+
+<span class="fragment highlight-red">弱电网 + 高比例风电，是稳定性的难点</span>
+
+---
+
+## 孤立系统：自己撑起一个电网
+
+- 海岛、偏远地区没有大电网，自己组成**孤立系统**
+- 传统方案：柴油发电机（风柴混合）
+- 现代方案：风电 + 光伏 + 储能 + 构网型变流器
+
+---
+
+## 风柴混合（传统方案）
+
+- 风电 + 柴油机互补
+- 风大时风电为主，风小时柴油机补上
+- 柴油机提供惯量和电压支撑
+
+> 缺点：烧油、成本高、污染。原书（2005）以此为主。
+
+---
+
+## 风电 + 储能（现代方案）
+
+<img src="images/bess-container.jpg" width="460" style="max-height:330px">
+
+- 用**储能**替代柴油机，平抑风电波动
+- 储能快速充放电，稳定频率和电压
+- 配合构网型变流器，可**孤网运行甚至黑启动**
+
+> 这是当前偏远地区供电的新方向。
+
+---
+
+## 储能的作用
+
+<div class="columns">
+<div class="column">
+
+**平抑波动**
+
+- 风大存电、风小放电
+- 平滑出力曲线
+
+</div>
+<div class="column">
+
+**系统支撑**
+
+- 快速调频
+- 电压支撑
+- 黑启动电源
+
+</div>
+</div>
+
+---
+
+## 储能配置
+
+- 需要考虑**功率**（kW）和**容量**（kWh）两方面
+- 功率决定能多快充放，容量决定能撑多久
+- 常用电池储能（BESS）、飞轮、超级电容等
+
+> 平滑秒级波动用飞轮/超级电容；小时级调节用电池。
+
+---
+
+## 构网型是关键
+
+- 孤网中没有大电网提供电压和频率
+- 必须有设备"建立"电压和频率——这就是构网型的作用
+- 风电 + 储能 + 构网型，可实现完全离网运行
+
+> 详见第 15 讲。
+
+---
+
+## 本讲小结
+
+1. **SCR** 衡量电网强弱，弱电网电压易波动
+2. 弱电网下跟网型变流器易失稳
+3. 孤立系统传统靠**风柴混合**，现代靠**风光储**
+4. 储能平抑波动、调频、支撑电压
+5. **构网型**让风光储能孤网运行、黑启动
+
+**下一讲**：海上风电与深远海送出。
+
+---
+
+## 参考资料
+
+1. Ackermann T. (ed.) *Wind Power in Power Systems*, Wiley, 2005. Ch12, Ch14, Ch15.
+2. T/CEEIA 804—2024《构网型风电机组技术要求和测试规程》.
+3. 近年风储孤网运行与黑启动相关 IEEE / IET 论文.
+4. 中国电科院. 新能源储能平抑与构网型相关报告.
+
+Note: 配图来自网络公开资料。本讲不含自绘示意图。
+</textarea>
+      </section>
+    </div>
+  </div>
+  <script src="../_assets/reveal/dist/reveal.js"></script>
+  <script src="../_assets/reveal/plugin/markdown/marked.js"></script>
+  <script src="../_assets/reveal/plugin/markdown/markdown.js"></script>
+  <script src="../_assets/reveal/plugin/notes/notes.js"></script>
+  <script src="../_assets/reveal/plugin/zoom/zoom.js"></script>
+  <script>
+    Reveal.initialize({
+      width: 1280,
+      height: 720,
+      margin: 0.04,
+      transition: 'none',
+      controls: true,
+      progress: true,
+      center: false,
+      slideNumber: true,
+      hash: true,
+      plugins: [RevealMarkdown, RevealNotes, RevealZoom],
+  math: { mathjax: null }
+    });
+  </script>
+</body>
+</html>

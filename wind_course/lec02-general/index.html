@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第02讲 风从哪里来：风资源与测量（科普版）</title>
+  <link rel="stylesheet" href="../_assets/reveal/dist/reset.css">
+  <link rel="stylesheet" href="../_assets/reveal/dist/reveal.css">
+  <link rel="stylesheet" href="../_assets/reveal/dist/theme/white.css">
+  <link rel="stylesheet" href="../_assets/theme.css">
+  
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+      <section data-markdown
+               data-separator="^\s*---\s*$"
+               data-separator-vertical="^\s*--\s*$"
+               data-separator-notes="^Note:"
+               data-charset="utf-8">
+        <textarea data-template># 第 02 讲
+## 风从哪里来，怎么找到它？
+
+**科普版**：看懂风的"脾气"
+
+新入职员工系列培训 · 风力发电基础
+
+<!-- .slide: data-background="#1a365d" -->
+
+---
+
+## 风是怎么来的？
+
+- 太阳把地面晒得冷热不均
+- 热的地方空气上升，冷的地方空气补过来
+- 空气一流动，就成了风
+
+> 简单说：风是太阳"驱动"的空气流动。
+
+---
+
+## 为什么山顶和海边风大？
+
+- **高处**：地面摩擦小，风跑得更快
+- **海边 / 山口**：空气被"挤"到狭窄通道，风速升高
+- 所以风机总建在高处、海边、山梁上
+
+<img src="images/met-mast-lidar.jpg" width="440" style="max-height:330px">
+
+---
+
+## 越高风越大
+
+- 地面附近有房子、树木挡风，风慢
+- 越往上阻挡越少，风又快又稳
+- 这就是为什么风机塔筒越造越高
+
+<span class="fragment highlight-blue">塔筒每高一层，风机就"吃到"更多风</span>
+
+---
+
+## 风不是均匀的
+
+- 风一会儿大一会儿小，还会打转，这叫**湍流**
+- 就像走路时一阵一阵的风，不是恒定的
+- 这种"抖动"会让叶片更容易疲劳
+
+---
+
+## 怎么知道一个地方风大不大？
+
+- 立一根高高的**测风塔**，上面装风速仪，测上一两年
+- 现在还用**激光雷达**——对着天空打激光，就能测出各高度的风速
+
+> 建风电场前，先得花一年时间"摸清风脾气"。
+
+---
+
+## 光看风速还不够
+
+- 同样风速，空气越"密实"（比如低海拔），能量越多
+- 高原空气稀薄，同样风速发电会少一些
+- 工程师用"风功率密度"综合衡量一个地方的风好不好
+
+---
+
+## 一年里的风也有规律
+
+- 夏天的风和冬天的风不一样
+- 风速大多数时候是中等，偶尔很大、偶尔很小
+- 摸清这个规律，才能算出风电场一年能发多少电
+
+---
+
+## 本讲小结
+
+1. 风是太阳晒热不均造成的空气流动
+2. 高处、海边、山口风更大更稳
+3. 塔筒越高，风越大越稳
+4. 测风靠测风塔和激光雷达，要测一年以上
+5. 建风电场前，先要摸清风的"脾气"
+
+**下一讲**：风是怎么变成电的？这里有个著名的"天花板"。
+
+---
+
+# 谢谢
+
+- 按 `→` / `空格` 翻页
+- 按 `S` 打开演讲者视图
+- 疑问随时提
+
+Note: 科普版全部使用类比与真实配图，无数学公式；配图来自网络公开资料，不含自绘图。
+</textarea>
+      </section>
+    </div>
+  </div>
+  <script src="../_assets/reveal/dist/reveal.js"></script>
+  <script src="../_assets/reveal/plugin/markdown/marked.js"></script>
+  <script src="../_assets/reveal/plugin/markdown/markdown.js"></script>
+  <script src="../_assets/reveal/plugin/notes/notes.js"></script>
+  <script src="../_assets/reveal/plugin/zoom/zoom.js"></script>
+  <script>
+    Reveal.initialize({
+      width: 1280,
+      height: 720,
+      margin: 0.04,
+      transition: 'none',
+      controls: true,
+      progress: true,
+      center: false,
+      slideNumber: true,
+      hash: true,
+      plugins: [RevealMarkdown, RevealNotes, RevealZoom]
+    });
+  </script>
+</body>
+</html>

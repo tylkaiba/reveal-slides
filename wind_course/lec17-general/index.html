@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第17讲 风机建模与仿真（科普版）</title>
+  <link rel="stylesheet" href="../_assets/reveal/dist/reset.css">
+  <link rel="stylesheet" href="../_assets/reveal/dist/reveal.css">
+  <link rel="stylesheet" href="../_assets/reveal/dist/theme/white.css">
+  <link rel="stylesheet" href="../_assets/theme.css">
+  
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+      <section data-markdown
+               data-separator="^\s*---\s*$"
+               data-separator-vertical="^\s*--\s*$"
+               data-separator-notes="^Note:"
+               data-charset="utf-8">
+        <textarea data-template># 第 17 讲
+## 在电脑里"造"一台风机
+
+**科普版**：仿真为什么省钱又安全
+
+新入职员工系列培训 · 风力发电基础
+
+<!-- .slide: data-background="#1a365d" -->
+
+---
+
+## 为什么要建模
+
+- 真做一台风机做试验，太贵、太危险
+- 在电脑里建一个"数字版"，随便测试
+- 坏了不要紧，重来一次就行
+
+> 类比：飞行员先在模拟器里练，再开真飞机。
+
+---
+
+## 一台风机要建哪些模型
+
+- 叶片怎么抓风（气动）
+- 主轴、齿轮箱怎么传力（机械）
+- 发电机、变流器怎么发电（电气）
+- 怎么并到电网（电网接口）
+
+---
+
+## 从风到电的"数学画像"
+
+- 工程师用公式描述风机怎么工作
+- 比如风大多少、叶片转多快、能发多少电
+- 把这些规律写进电脑，就成了一个"数字风机"
+
+---
+
+## 模型不必一模一样
+
+- 有的模型很细，连每个零件都算——精确但慢
+- 有的模型很粗，只看整体表现——快但简单
+- 看用途选：设计零件用细的，研究电网用粗的
+
+---
+
+## 模型准不准，要验证
+
+- 建好模型，要和真风机对比
+- 仿真结果和实际情况对得上，才算合格
+- 否则"算得再漂亮也没用"
+
+---
+
+## 硬件在环：真控制器 + 假风机
+
+- 把真实的控制器接上电脑仿真
+- 控制器以为自己在控真风机，其实是在跟仿真打交道
+- 能安全测试各种极端情况
+
+> 类比：让司机在模拟驾驶舱里练，训练器是真的，路是假的。
+
+---
+
+## 数字孪生：风机的"数字分身"
+
+- 给真实风机配一个实时同步的"数字分身"
+- 分身跟着真风机一起运行，帮着监测健康、预测故障
+- 加上人工智能，越来越聪明
+
+---
+
+## 本讲小结
+
+1. 建模让风机能在电脑里测试，省钱又安全
+2. 要建气动、机械、电气、电网等模型
+3. 模型有粗有细，按用途选择
+4. 硬件在环能安全测试控制器
+5. 数字孪生是风机的"数字分身"
+
+**下一讲**：系统稳定性与大规模风场聚合。
+
+---
+
+# 谢谢
+
+- 按 `→` / `空格` 翻页
+- 按 `S` 打开演讲者视图
+- 疑问随时提
+
+Note: 科普版全部使用类比与真实配图，无数学公式；配图来自网络公开资料，不含自绘图。
+</textarea>
+      </section>
+    </div>
+  </div>
+  <script src="../_assets/reveal/dist/reveal.js"></script>
+  <script src="../_assets/reveal/plugin/markdown/marked.js"></script>
+  <script src="../_assets/reveal/plugin/markdown/markdown.js"></script>
+  <script src="../_assets/reveal/plugin/notes/notes.js"></script>
+  <script src="../_assets/reveal/plugin/zoom/zoom.js"></script>
+  <script>
+    Reveal.initialize({
+      width: 1280,
+      height: 720,
+      margin: 0.04,
+      transition: 'none',
+      controls: true,
+      progress: true,
+      center: false,
+      slideNumber: true,
+      hash: true,
+      plugins: [RevealMarkdown, RevealNotes, RevealZoom]
+    });
+  </script>
+</body>
+</html>

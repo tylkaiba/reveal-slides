@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第03讲 风如何变成电：气动与贝茨极限（技术版）</title>
+  <link rel="stylesheet" href="../_assets/reveal/dist/reset.css">
+  <link rel="stylesheet" href="../_assets/reveal/dist/reveal.css">
+  <link rel="stylesheet" href="../_assets/reveal/dist/theme/white.css">
+  <link rel="stylesheet" href="../_assets/theme.css">
+  <script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true
+  },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea'] },
+  chtml: { fontURL: '_assets/mathjax/output/chtml/fonts/woff-v2' }
+};
+</script>
+<script defer src="../_assets/mathjax/tex-mml-chtml.js"></script>
+
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+      <section data-markdown
+               data-separator="^\s*---\s*$"
+               data-separator-vertical="^\s*--\s*$"
+               data-separator-notes="^Note:"
+               data-charset="utf-8">
+        <textarea data-template># 第 03 讲
+## 风如何变成电：气动、贝茨极限与功率曲线
+
+**技术版**：抓住风能的物理边界
+
+新入职员工系列培训 · 风力发电基础
+
+<!-- .slide: data-background="#1a365d" -->
+
+---
+
+## 这一讲讲什么
+
+- 风轮如何从风里**提取能量**（气动基础）
+- 为什么存在一个**理论上限**——贝茨极限
+- 什么是**功率曲线**，如何评价一台风机
+- **尾流**效应为什么影响整个风场
+
+---
+
+## 从风到转动：气动的作用
+
+叶片是特殊的**翼型**，风掠过时产生升力，推动风轮旋转。
+
+<img src="images/blade-spar.png" width="400" style="max-height:290px">
+
+- 翼型：一侧弯曲、一侧较平，类似飞机机翼
+- 气流在叶片两侧速度不同 → 压力差 → 升力
+- 升力的切向分量驱动风轮转动
+
+**叶片设计的核心**：让升力尽量大、阻力尽量小。
+
+---
+
+## 风的动能与功率
+
+流过面积 $A$ 的风，其动能：
+
+$$E_k = \frac{1}{2}mv^2$$
+
+单位时间内流过的空气质量 $m = \rho A v$，于是风的功率：
+
+$$P_{\text{风}} = \frac{1}{2}\rho A v^3$$
+
+<span class="fragment highlight-blue">功率与风速的三次方成正比</span>
+
+---
+
+## 从动能不能全部拿走
+
+风轮要取能，风穿过风轮后必然变慢。
+
+- 若把风**完全拦住**（出口风速=0），空气就过不去，后续气流被阻塞
+- 若风**一点不变慢**，说明没提取任何能量
+- 因此存在一个**最优**的中间状态
+
+> 这就是贝茨理论的出发点：找出"取多少能最合适"。
+
+---
+
+## 贝茨极限
+
+风轮实际提取的功率：
+
+$$P = \frac{1}{2}\rho A v^3 C_p$$
+
+$C_p$ 是风能利用系数。贝茨证明其理论最大值：
+
+$$C_{p,\max} = \frac{16}{27} \approx 0.593$$
+
+- 理论上最多只能利用 **59.3%** 的风能
+- 现代大型机组实际 $C_p$ 约 **0.45 ~ 0.50**，已很接近极限
+
+---
+
+## 影响 $C_p$ 的关键：叶尖速比
+
+- **叶尖速比** $\lambda$：叶尖线速度与风速之比
+
+$$\lambda = \frac{\omega R}{v}$$
+
+- 每台风机都有一个**最优叶尖速比**，此时 $C_p$ 最大
+- 变速运行的目的，就是让风机始终工作在最优 $\lambda$ 附近
+
+> 类比：骑自行车总保持最省力的踏频，就是同样的道理。
+
+---
+
+## 功率曲线：风机的"成绩单"
+
+功率曲线描述"不同风速下，风机能发多少电"。
+
+- 切入风速：约 **3 m/s**，开始发电
+- 额定风速：约 **11~13 m/s**，达到满发
+- 切出风速：约 **25 m/s**，大风保护停机
+
+<img src="images/wake.png" width="440" style="max-height:300px">
+
+---
+
+## 功率曲线的三段
+
+<div class="columns">
+<div class="column">
+
+**额定风速以下**
+
+- 追求捕风最大化
+- 通过变速保持最优 $\lambda$
+- 功率随 $v^3$ 上升
+
+</div>
+<div class="column">
+
+**额定风速以上**
+
+- 功率保持在额定值
+- 通过**变桨**限制捕获
+- 保护传动链与发电机
+
+</div>
+</div>
+
+---
+
+## 尾流效应：一台影响一片
+
+<img src="images/wake.png" width="460" style="max-height:320px">
+
+- 风机 downstream 的风速会降低、湍流增强，形成**尾流**
+- 尾流内的风机发电减少、疲劳增加
+- 风场布局要优化间距（通常 5~7 倍叶轮直径）
+
+> 现代风场用"尾流控制"，让前排风机适当让风，提升全场总发电量。
+
+---
+
+## 现代进展：更大的 $C_p$
+
+- 超大叶片采用**专用翼型**，叶尖 $C_p$ 可达 **0.49**
+- 20 MW 机组叶轮直径 300 m，扫风面积巨大
+- 通过气动优化，让大型机组逼近贝茨极限
+
+> 物理上限（59.3%）不会变，但工程上一直在逼近它。
+
+---
+
+## 本讲小结
+
+1. 叶片靠**升力**转动，是风机的"抓风之手"
+2. 风功率 $P=\frac12\rho A v^3$，与风速**三次方**成正比
+3. **贝茨极限**：最多利用 59.3% 的风能
+4. **叶尖速比**决定 $C_p$，变速运行让风机保持最优
+5. **功率曲线**分三段；**尾流**影响整个风场布局
+
+**下一讲**：风机解剖——把整机拆开，认识每一件部件。
+
+---
+
+## 参考资料
+
+1. Ackermann T. (ed.) *Wind Power in Power Systems*, Wiley, 2005. Ch3.6, Ch28.
+2. 姚兴佳 等.《风力发电机组原理与应用》第4版 — 风力机气动基础.
+3. Manwell J.F. *Wind Energy Explained*, 2nd ed., Wiley — Chapter 3.
+4. 金风科技. 20 MW 海上风电机组气动设计说明, 2026.
+
+Note: 配图来自网络公开资料。本讲不含自绘示意图。
+</textarea>
+      </section>
+    </div>
+  </div>
+  <script src="../_assets/reveal/dist/reveal.js"></script>
+  <script src="../_assets/reveal/plugin/markdown/marked.js"></script>
+  <script src="../_assets/reveal/plugin/markdown/markdown.js"></script>
+  <script src="../_assets/reveal/plugin/notes/notes.js"></script>
+  <script src="../_assets/reveal/plugin/zoom/zoom.js"></script>
+  <script>
+    Reveal.initialize({
+      width: 1280,
+      height: 720,
+      margin: 0.04,
+      transition: 'none',
+      controls: true,
+      progress: true,
+      center: false,
+      slideNumber: true,
+      hash: true,
+      plugins: [RevealMarkdown, RevealNotes, RevealZoom],
+  math: { mathjax: null }
+    });
+  </script>
+</body>
+</html>

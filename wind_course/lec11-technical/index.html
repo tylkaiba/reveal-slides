@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第11讲 风电预测：从物理模型到 AI 大模型（技术版）</title>
+  <link rel="stylesheet" href="../_assets/reveal/dist/reset.css">
+  <link rel="stylesheet" href="../_assets/reveal/dist/reveal.css">
+  <link rel="stylesheet" href="../_assets/reveal/dist/theme/white.css">
+  <link rel="stylesheet" href="../_assets/theme.css">
+  <script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true
+  },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea'] },
+  chtml: { fontURL: '_assets/mathjax/output/chtml/fonts/woff-v2' }
+};
+</script>
+<script defer src="../_assets/mathjax/tex-mml-chtml.js"></script>
+
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+      <section data-markdown
+               data-separator="^\s*---\s*$"
+               data-separator-vertical="^\s*--\s*$"
+               data-separator-notes="^Note:"
+               data-charset="utf-8">
+        <textarea data-template># 第 11 讲
+## 风电预测：从物理模型到 AI 大模型
+
+**技术版**：提前知道发多少电
+
+新入职员工系列培训 · 风力发电基础
+
+<!-- .slide: data-background="#1a365d" -->
+
+---
+
+## 这一讲讲什么
+
+- 为什么风电需要**功率预测**
+- 预测方法：物理法、统计法、机器学习/深度学习
+- 误差指标与不确定性
+- 现代进展：气象大模型、AI 预测
+
+---
+
+## 为什么要预测
+
+- 电网调度需要提前安排发电计划
+- 风电场参与市场，要申报次日出力
+- 预测越准，偏差罚款越少、消纳越好
+
+> 预测是风电从"看天吃饭"走向"可计划"的关键。
+
+---
+
+## 预测的时间尺度
+
+<div class="columns">
+<div class="column">
+
+**按提前量分**
+
+- 超短期（分钟~小时）：实时调度
+- 短期（日前~72h）：市场申报
+- 中期（月/季）：检修计划
+
+</div>
+<div class="column">
+
+**按对象分**
+
+- 风速预测
+- 功率预测（更直接）
+
+</div>
+</div>
+
+---
+
+## 方法一：物理法（NWP）
+
+- 用**数值天气预报（NWP）**得到风速、风向等
+- 再通过功率曲线换算成风电场出力
+- 优点：不依赖历史数据；缺点：计算量大、局地精度有限
+
+> 这是预测的基础数据源。
+
+---
+
+## 方法二：统计与机器学习
+
+- 建立历史数据到未来出力的映射
+- 方法：时间序列（ARMA）、支持向量机、随机森林等
+- 优点：能修正物理模型的系统偏差
+
+---
+
+## 方法三：深度学习
+
+<img src="images/ai-forecast.jpg" width="440" style="max-height:320px">
+
+- 用神经网络（LSTM、Transformer 等）捕捉复杂时序规律
+- 能融合多源数据：气象、地形、历史功率
+- 现代预测精度显著提升
+
+---
+
+## 误差指标
+
+- **MAE / RMSE**：平均绝对误差 / 均方根误差
+
+$$RMSE = \sqrt{\frac{1}{n}\sum_{i=1}^{n}(y_i-\hat{y}_i)^2}$$
+
+- **MAPE**：平均绝对百分比误差（常用 5%~12%）
+- 误差越小，市场收益越高
+
+---
+
+## 不确定性
+
+- 预测总有误差，需要给出**置信区间**或概率预测
+- 概率预测比单点预测更能支撑决策
+- 是调度和风险管理的重要依据
+
+---
+
+## 现代进展：气象大模型
+
+- AI 气象大模型能快速生成全球预报（分钟级）
+- 传统 NWP 需超算数小时，大模型大幅提速
+- 与功率预测结合，提升时效与精度
+
+> 原书（2005）列的工具（Prediktor、Zephyr）早已过时；今天是 AI 大模型的时代。
+
+---
+
+## 实际收益
+
+- 预测精度提升可降低偏差考核
+- 有案例显示 AI 提升风场收益约 **20%**
+- 配合储能优化，收益进一步提升
+
+---
+
+## 本讲小结
+
+1. 预测让风电"可计划"，支撑调度与市场
+2. 方法：物理法（NWP）、统计法、机器学习/深度学习
+3. 指标：RMSE、MAPE，越准越赚钱
+4. 要给出**不确定性**，支撑风险决策
+5. 前沿是气象大模型与 AI 预测
+
+**下一讲**：全球并网实践——各国怎么"消化"风电。
+
+---
+
+## 参考资料
+
+1. Ackermann T. (ed.) *Wind Power in Power Systems*, Wiley, 2005. Ch17.
+2. 近年风电功率预测深度学习综述（IEEE Access / Renewable Energy）.
+3. 华为 / 气象机构. AI 气象大模型相关报告.
+4. 国家能源局. 风电场功率预测相关技术规范.
+
+Note: 配图来自网络公开资料。本讲不含自绘示意图。
+</textarea>
+      </section>
+    </div>
+  </div>
+  <script src="../_assets/reveal/dist/reveal.js"></script>
+  <script src="../_assets/reveal/plugin/markdown/marked.js"></script>
+  <script src="../_assets/reveal/plugin/markdown/markdown.js"></script>
+  <script src="../_assets/reveal/plugin/notes/notes.js"></script>
+  <script src="../_assets/reveal/plugin/zoom/zoom.js"></script>
+  <script>
+    Reveal.initialize({
+      width: 1280,
+      height: 720,
+      margin: 0.04,
+      transition: 'none',
+      controls: true,
+      progress: true,
+      center: false,
+      slideNumber: true,
+      hash: true,
+      plugins: [RevealMarkdown, RevealNotes, RevealZoom],
+  math: { mathjax: null }
+    });
+  </script>
+</body>
+</html>

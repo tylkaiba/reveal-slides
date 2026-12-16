@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第07讲 电能质量与并网标准（技术版）</title>
+  <link rel="stylesheet" href="../_assets/reveal/dist/reset.css">
+  <link rel="stylesheet" href="../_assets/reveal/dist/reveal.css">
+  <link rel="stylesheet" href="../_assets/reveal/dist/theme/white.css">
+  <link rel="stylesheet" href="../_assets/theme.css">
+  <script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true
+  },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea'] },
+  chtml: { fontURL: '_assets/mathjax/output/chtml/fonts/woff-v2' }
+};
+</script>
+<script defer src="../_assets/mathjax/tex-mml-chtml.js"></script>
+
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+      <section data-markdown
+               data-separator="^\s*---\s*$"
+               data-separator-vertical="^\s*--\s*$"
+               data-separator-notes="^Note:"
+               data-charset="utf-8">
+        <textarea data-template># 第 07 讲
+## 电能质量与并网标准
+
+**技术版**：风机发电要守哪些"规矩"
+
+新入职员工系列培训 · 风力发电基础
+
+<!-- .slide: data-background="#1a365d" -->
+
+---
+
+## 这一讲讲什么
+
+- 什么是**电能质量**，为什么风电会带来特殊问题
+- 几类主要问题：**闪变、谐波、电压波动、三相不平衡**
+- 衡量与约束它们的**标准**（IEC / 国标）
+
+---
+
+## 什么是电能质量
+
+理想电网：电压稳定、频率稳定、波形是纯正正弦。
+
+实际中风电接入会带来扰动：
+
+- 风的波动 → 功率波动 → 电压波动、闪变
+- 变流器的开关 → 谐波
+- 这些都会影响其他用户的用电体验
+
+> 并网标准就是给这些扰动设"上限"。
+
+---
+
+## 闪变：让人眼难受的"灯光抖动"
+
+- 风电功率波动引起电压波动，导致灯光忽明忽暗
+- 人眼对某个频率范围（约 8~10 Hz）的电压波动最敏感
+- 用**闪变值** $P_{st}$（短时）、$P_{lt}$（长时）衡量
+
+> 类比：老式日光灯不稳定地闪烁，就是闪变的表现。
+
+---
+
+## 谐波：波形被"污染"
+
+<img src="images/harmonics.png" width="460" style="max-height:320px">
+
+- 变流器中的电力电子开关，会注入非基波频率的**谐波**
+- 谐波使电流/电压波形畸变，影响设备、增加损耗
+- 用**总谐波畸变率 THD** 衡量：
+
+$$THD = \frac{\sqrt{\sum_{h=2}^{\infty} I_h^2}}{I_1}$$
+
+---
+
+## 电压波动与电压偏差
+
+- 电压偏差：实际电压偏离额定值的程度（如 220 V 变成 235 V）
+- 电压变动：电压的快速变化，风电场启停、阵风都会引起
+- 标准规定了允许范围和变化速率
+
+---
+
+## 三相不平衡
+
+- 理想情况下三相电压幅值相等、相位差 120°
+- 实际中可能出现不平衡，导致电机发热、保护误动
+- 通常要求负序电压分量低于正序的一定比例
+
+---
+
+## 主要标准：IEC 61400-21
+
+- **IEC 61400-21**：风电机组电能质量测量与评估标准
+- 规定了测量方法、闪变与谐波的限值计算
+- 是国内标准的重要参考
+
+> 原书引用的是 2005 版；标准已多次更新，工程以最新版为准。
+
+---
+
+## 中国标准：GB/T 19963 系列
+
+- **GB/T 19963.1-2021**：风电场接入电力系统技术规定（陆上）
+- 涵盖电能质量、有功/无功、穿越能力等要求
+- 构网型机组还有专门的测试规程 **T/CEEIA 804—2024**
+
+> 这些标准是风电场并网的"考试大纲"，必须逐条满足。
+
+---
+
+## 现代变流器的改善
+
+- 全功率变流器 + 良好控制，可显著降低谐波与闪变
+- 有源滤波、无功补偿设备进一步改善电能质量
+- 构网型变流器能主动支撑电压，减小波动
+
+> 技术进步让风电从"电能质量污染源"变成"电能质量改善者"。
+
+---
+
+## 本讲小结
+
+1. 风电因**功率波动**和**变流器开关**带来电能质量问题
+2. 主要问题：闪变、谐波、电压波动、三相不平衡
+3. 关键指标：闪变值 $P_{st}$、总谐波畸变率 THD
+4. 主要标准：IEC 61400-21、GB/T 19963.1-2021
+5. 现代变流器能主动改善电能质量
+
+**下一讲**：并网要求与低/高电压穿越——电网故障时风机如何不"掉链子"。
+
+---
+
+## 参考资料
+
+1. IEC 61400-21-1:2019 Wind energy generation systems — Power quality.
+2. GB/T 19963.1-2021《风电场接入电力系统技术规定 第1部分：陆上风电》.
+3. T/CEEIA 804—2024《构网型风电机组技术要求和测试规程》.
+4. Ackermann T. (ed.) *Wind Power in Power Systems*, Wiley, 2005. Ch5-6.
+
+Note: 配图来自网络公开资料。本讲不含自绘示意图。
+</textarea>
+      </section>
+    </div>
+  </div>
+  <script src="../_assets/reveal/dist/reveal.js"></script>
+  <script src="../_assets/reveal/plugin/markdown/marked.js"></script>
+  <script src="../_assets/reveal/plugin/markdown/markdown.js"></script>
+  <script src="../_assets/reveal/plugin/notes/notes.js"></script>
+  <script src="../_assets/reveal/plugin/zoom/zoom.js"></script>
+  <script>
+    Reveal.initialize({
+      width: 1280,
+      height: 720,
+      margin: 0.04,
+      transition: 'none',
+      controls: true,
+      progress: true,
+      center: false,
+      slideNumber: true,
+      hash: true,
+      plugins: [RevealMarkdown, RevealNotes, RevealZoom],
+  math: { mathjax: null }
+    });
+  </script>
+</body>
+</html>

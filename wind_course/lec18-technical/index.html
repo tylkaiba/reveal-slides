@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第18讲 系统稳定性与大规模风场聚合（技术版）</title>
+  <link rel="stylesheet" href="../_assets/reveal/dist/reset.css">
+  <link rel="stylesheet" href="../_assets/reveal/dist/reveal.css">
+  <link rel="stylesheet" href="../_assets/reveal/dist/theme/white.css">
+  <link rel="stylesheet" href="../_assets/theme.css">
+  <script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true
+  },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea'] },
+  chtml: { fontURL: '_assets/mathjax/output/chtml/fonts/woff-v2' }
+};
+</script>
+<script defer src="../_assets/mathjax/tex-mml-chtml.js"></script>
+
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+      <section data-markdown
+               data-separator="^\s*---\s*$"
+               data-separator-vertical="^\s*--\s*$"
+               data-separator-notes="^Note:"
+               data-charset="utf-8">
+        <textarea data-template># 第 18 讲
+## 系统稳定性与大规模风场聚合
+
+**技术版**：几千台风机如何当"一台"看
+
+新入职员工系列培训 · 风力发电基础
+
+<!-- .slide: data-background="#1a365d" -->
+
+---
+
+## 这一讲讲什么
+
+- 电力系统**稳定性**的两类问题
+- 大规模风电带来的**新稳定问题**（宽频振荡）
+- 风电场**聚合建模**：如何化简成千上万台风机
+
+---
+
+## 什么是系统稳定
+
+- 电网受到扰动后，能否恢复到平衡状态
+- 不稳定 → 频率/电压失控 → 停电
+- 传统分三类：功角稳定、电压稳定、频率稳定
+
+---
+
+## 两类基本表现（科普地看）
+
+<div class="columns">
+<div class="column">
+
+**暂态稳定**
+
+- 大扰动后（短路、切机）
+- 看系统能否"挺过"最初几秒
+
+</div>
+<div class="column">
+
+**小信号稳定**
+
+- 小扰动下
+- 看振荡能否逐渐衰减
+
+</div>
+</div>
+
+---
+
+## 小信号稳定与特征值
+
+- 在小扰动下，系统状态方程线性化：
+
+$$\dot{x} = Ax$$
+
+- 分析矩阵 $A$ 的**特征值**，判断振荡是否衰减
+- 特征值实部 < 0 → 稳定；> 0 → 失稳
+
+> 是分析低频振荡的经典方法。
+
+---
+
+## 高比例风电的新问题
+
+- 大量电力电子设备接入，系统特性改变
+- 出现**次同步振荡、宽频振荡**等新问题
+- 传统同步机的理论不再完全适用
+
+<span class="fragment highlight-red">变流器与控制器的相互作用，可能引发新型振荡</span>
+
+---
+
+## 宽频振荡
+
+- 频率范围广（几 Hz 到上千 Hz）
+- 源于变流器控制与电网阻抗的相互作用
+- 危害大、机理复杂，是当前研究热点
+
+> 构网型控制、阻抗重塑是抑制手段（见第 15 讲）。
+
+---
+
+## 为什么需要聚合
+
+- 一个风电场可能有上百台风机
+- 逐台建模仿真，计算量巨大
+- 系统级研究需要把整个风场"等效成一台"
+
+> 核心思想：用少量等效机组代表整个风场。
+
+---
+
+## 聚合建模方法
+
+- **单机等效法**：按容量加权，把多台合并成一台
+- 考虑尾流、控制器差异，做适当修正
+- 分群聚合：把运行工况相近的风机归为一群
+
+$$P_{eq} = \sum_i P_i$$
+
+---
+
+## 聚合面临的挑战
+
+- 风机型号、控制参数不完全相同
+- 场内部电气网络、尾流影响
+- 聚合精度与计算效率的平衡
+
+---
+
+## 短路容量与系统强度
+
+- 高比例风电降低系统**短路容量**
+- 系统变"弱"，稳定裕度下降
+- 需要构网型、储能等手段增强系统强度
+
+---
+
+## 本讲小结
+
+1. 稳定性指扰动后系统能否恢复平衡
+2. 分**暂态稳定**与**小信号稳定**
+3. 小信号稳定用**特征值**分析
+4. 高比例风电带来**宽频振荡**等新问题
+5. 大规模风场用**聚合建模**化简分析
+
+> 结语：从叶片到电网，你已经走完风电的完整链路。
+
+---
+
+## 参考资料
+
+1. Ackermann T. (ed.) *Wind Power in Power Systems*, Wiley, 2005. Ch28-29.
+2. 电力系统分析教材 — 暂态稳定与小信号稳定.
+3. 近年高比例电力电子设备系统宽频振荡相关论文.
+4. 风电场聚合建模与等值相关研究文献.
+
+Note: 配图来自网络公开资料。本讲不含自绘示意图。
+</textarea>
+      </section>
+    </div>
+  </div>
+  <script src="../_assets/reveal/dist/reveal.js"></script>
+  <script src="../_assets/reveal/plugin/markdown/marked.js"></script>
+  <script src="../_assets/reveal/plugin/markdown/markdown.js"></script>
+  <script src="../_assets/reveal/plugin/notes/notes.js"></script>
+  <script src="../_assets/reveal/plugin/zoom/zoom.js"></script>
+  <script>
+    Reveal.initialize({
+      width: 1280,
+      height: 720,
+      margin: 0.04,
+      transition: 'none',
+      controls: true,
+      progress: true,
+      center: false,
+      slideNumber: true,
+      hash: true,
+      plugins: [RevealMarkdown, RevealNotes, RevealZoom],
+  math: { mathjax: null }
+    });
+  </script>
+</body>
+</html>

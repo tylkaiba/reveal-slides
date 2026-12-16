@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第08讲 并网要求与低/高电压穿越（技术版）</title>
+  <link rel="stylesheet" href="../_assets/reveal/dist/reset.css">
+  <link rel="stylesheet" href="../_assets/reveal/dist/reveal.css">
+  <link rel="stylesheet" href="../_assets/reveal/dist/theme/white.css">
+  <link rel="stylesheet" href="../_assets/theme.css">
+  <script>
+window.MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\\(', '\\)']],
+    displayMath: [['$$', '$$'], ['\\[', '\\]']],
+    processEscapes: true
+  },
+  options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea'] },
+  chtml: { fontURL: '_assets/mathjax/output/chtml/fonts/woff-v2' }
+};
+</script>
+<script defer src="../_assets/mathjax/tex-mml-chtml.js"></script>
+
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+      <section data-markdown
+               data-separator="^\s*---\s*$"
+               data-separator-vertical="^\s*--\s*$"
+               data-separator-notes="^Note:"
+               data-charset="utf-8">
+        <textarea data-template># 第 08 讲
+## 并网要求与低/高电压穿越
+
+**技术版**：电网故障时风机如何"扛过去"
+
+新入职员工系列培训 · 风力发电基础
+
+<!-- .slide: data-background="#1a365d" -->
+
+---
+
+## 这一讲讲什么
+
+- 什么是**低电压穿越（LVRT）**与**高电压穿越（HVRT）**
+- 为什么故障期间风机不能脱网
+- 现代电网友好要求：**无功支撑、快速恢复**
+- 如何验证：测试与仿真
+
+---
+
+## 什么是低电压穿越
+
+电网发生短路等故障时，并网点电压会**骤降**。
+
+- 低电压穿越（LVRT）：电压跌落期间，风机保持并网、不脱网
+- 还要向电网提供**无功电流**，帮助电压恢复
+- 故障清除后，快速恢复有功功率
+
+> 这是现代并网标准的**强制性**要求。
+
+---
+
+## 为什么风机不能"一故障就跑"
+
+- 早期风机：电压一跌落就脱网自保
+- 后果：大量风机同时脱网 → 电网功率骤失 → 故障扩大
+- 可能引发**连锁脱网**，甚至大面积停电
+
+<span class="fragment highlight-red">风电必须从"故障就跑"变成"故障撑住"</span>
+
+---
+
+## LVRT 曲线的含义
+
+穿越曲线规定：电压跌到多低、持续多久，风机必须坚持不脱网。
+
+- 电压降到 **20%** 额定值，需坚持约 **0.625 s**（中国标准典型值）
+- 更深度跌落，短时间也要坚持
+- 曲线下方的区域就是"必须穿越"的范围
+
+> 具体数值以 GB/T 19963.1-2021 为准。
+
+---
+
+## 故障期间要做什么
+
+<div class="columns">
+<div class="column">
+
+**不脱网**
+
+- 保持并网连接
+- 避免连锁脱网
+
+</div>
+<div class="column">
+
+**给支撑**
+
+- 注入无功电流
+- 帮助电压恢复
+- 故障后快速恢复有功
+
+</div>
+</div>
+
+> 现代标准要求提供约 **1.5~3 倍**额定的动态无功电流支撑。
+
+---
+
+## 硬件上如何实现
+
+- **Crowbar（撬棒）电路**：双馈机转子侧短接，保护变流器
+- **Chopper（斩波器）**：消耗直流母线过剩能量，防止过压
+- 全功率变流器机型天然穿越能力更强
+
+> 这些保护措施让风机在故障期间"不烧毁、不脱网"。
+
+---
+
+## 高电压穿越（HVRT）
+
+- 故障清除瞬间或无功过剩时，电压可能**骤升**
+- HVRT：电压升高期间保持并网、吸收无功
+- 与 LVRT 共同构成完整的故障穿越能力
+
+---
+
+## 弱电网下的挑战
+
+- 短路比 SCR 低（如 SCR≈1.5）的弱电网，故障时电压更不稳
+- 跟网型变流器锁相环易失稳
+- 构网型控制能改善弱电网穿越表现（见第 15 讲）
+
+> 这是当前研究热点，也是新型电力系统的难点。
+
+---
+
+## 如何验证穿越能力
+
+- **硬件在环（HIL）测试**：控制器接实时仿真器，模拟各种故障
+- **现场测试**：在风电场实际制造电压跌落
+- 检测是否脱网、无功支撑是否达标、恢复是否快速
+
+---
+
+## 本讲小结
+
+1. LVRT/HVRT：电压骤降/骤升时风机必须保持并网
+2. 目的是防止**连锁脱网**，避免扩大事故
+3. 穿越曲线规定"跌多低、撑多久"
+4. 故障期间要提供**无功支撑**，故障后快速恢复
+5. 靠 Crowbar/Chopper 等保护实现，用 HIL 与现场测试验证
+
+**下一讲**：风电对系统的影响——惯量、调频、电压。
+
+---
+
+## 参考资料
+
+1. GB/T 19963.1-2021《风电场接入电力系统技术规定 第1部分：陆上风电》.
+2. IEC 61400-21-1:2019.
+3. Ackermann T. (ed.) *Wind Power in Power Systems*, Wiley, 2005. Ch7.
+4. 中国电科院. 风电机组低/高电压穿越测试与建模相关报告.
+
+Note: 配图来自网络公开资料。本讲不含自绘示意图。
+</textarea>
+      </section>
+    </div>
+  </div>
+  <script src="../_assets/reveal/dist/reveal.js"></script>
+  <script src="../_assets/reveal/plugin/markdown/marked.js"></script>
+  <script src="../_assets/reveal/plugin/markdown/markdown.js"></script>
+  <script src="../_assets/reveal/plugin/notes/notes.js"></script>
+  <script src="../_assets/reveal/plugin/zoom/zoom.js"></script>
+  <script>
+    Reveal.initialize({
+      width: 1280,
+      height: 720,
+      margin: 0.04,
+      transition: 'none',
+      controls: true,
+      progress: true,
+      center: false,
+      slideNumber: true,
+      hash: true,
+      plugins: [RevealMarkdown, RevealNotes, RevealZoom],
+  math: { mathjax: null }
+    });
+  </script>
+</body>
+</html>

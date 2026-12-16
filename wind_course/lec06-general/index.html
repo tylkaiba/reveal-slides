@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第06讲 风机控制：变桨、变速与载荷（科普版）</title>
+  <link rel="stylesheet" href="../_assets/reveal/dist/reset.css">
+  <link rel="stylesheet" href="../_assets/reveal/dist/reveal.css">
+  <link rel="stylesheet" href="../_assets/reveal/dist/theme/white.css">
+  <link rel="stylesheet" href="../_assets/theme.css">
+  
+</head>
+<body>
+  <div class="reveal">
+    <div class="slides">
+      <section data-markdown
+               data-separator="^\s*---\s*$"
+               data-separator-vertical="^\s*--\s*$"
+               data-separator-notes="^Note:"
+               data-charset="utf-8">
+        <textarea data-template># 第 06 讲
+## 风机怎么"自己管自己"
+
+**科普版**：看懂变桨和变速
+
+新入职员工系列培训 · 风力发电基础
+
+<!-- .slide: data-background="#1a365d" -->
+
+---
+
+## 风机很"聪明"
+
+一台风机要时刻做几个决定：
+
+- 转多快合适？
+- 叶片要调到什么角度？
+- 风太大了要不要"收一收"？
+
+这些都由控制系统自动完成。
+
+---
+
+## 两个手段：变速和变桨
+
+- **变速**：改变风轮转速，像自行车的"换挡"
+- **变桨**：改变叶片角度，像调节风扇叶片"咬风"的多少
+
+<img src="images/pitch-system.jpg" width="420" style="max-height:330px">
+
+---
+
+## 风小的时候：想办法多抓风
+
+- 风不大时，风机调整转速，让自己始终处在"最省力、最高效"的状态
+- 尽量多发电
+
+> 类比：骑车时选对档位，踩起来最有效率。
+
+---
+
+## 风大的时候：学会"收着点"
+
+- 风太大，不能一直猛发，否则机器会累坏
+- 风机会把叶片"转个角度"，让它少抓一点风
+- 保证发电量稳定在额定值
+
+> 类比：下坡时不是猛踩，而是适当刹车，控制速度。
+
+---
+
+## 为什么风机容易"疲劳"
+
+- 风不是均匀的，一阵一阵，还打转
+- 叶片转一圈，上下受的力不一样
+- 长年累月，就像反复弯折铁丝，会疲劳
+
+---
+
+## 让三片叶子"各调各的"
+
+- 老办法：三片叶子用同一个角度
+- 新办法：每片叶子根据自己受的力单独调整（**独立变桨**）
+- 好处：减少疲劳，叶片更耐用
+
+---
+
+## 更聪明的未来
+
+- 风机之间开始"互相通气"，协调着发电
+- 用人工智能优化控制，多发点电、少点磨损
+
+> 这些都是最近几年的新技术。
+
+---
+
+## 本讲小结
+
+1. 风机靠**变速**和**变桨**两套手段控制自己
+2. 风小多抓风，风大"收着点"保安全
+3. 风不均匀会让叶片疲劳
+4. 独立变桨能减少疲劳、延长寿命
+5. 未来是风机之间协同 + AI 优化
+
+**下一讲**：电的质量——风机发的电要符合哪些规矩。
+
+---
+
+# 谢谢
+
+- 按 `→` / `空格` 翻页
+- 按 `S` 打开演讲者视图
+- 疑问随时提
+
+Note: 科普版全部使用类比与真实配图，无数学公式；配图来自网络公开资料，不含自绘图。
+</textarea>
+      </section>
+    </div>
+  </div>
+  <script src="../_assets/reveal/dist/reveal.js"></script>
+  <script src="../_assets/reveal/plugin/markdown/marked.js"></script>
+  <script src="../_assets/reveal/plugin/markdown/markdown.js"></script>
+  <script src="../_assets/reveal/plugin/notes/notes.js"></script>
+  <script src="../_assets/reveal/plugin/zoom/zoom.js"></script>
+  <script>
+    Reveal.initialize({
+      width: 1280,
+      height: 720,
+      margin: 0.04,
+      transition: 'none',
+      controls: true,
+      progress: true,
+      center: false,
+      slideNumber: true,
+      hash: true,
+      plugins: [RevealMarkdown, RevealNotes, RevealZoom]
+    });
+  </script>
+</body>
+</html>
